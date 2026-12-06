@@ -1,6 +1,6 @@
-# SUST Achieve — Backend & Automation
+# SUSTianWin — Backend & Automation
 
-The core REST API server for **SUST Achieve**, built with **Node.js** and **Express.js**, backed by **PostgreSQL**, scheduled **cron automation**, and integration with the **Python + FastAPI AI Service**.
+The core REST API server for **SUSTianWin**, built with **Node.js** and **Express.js**, backed by **PostgreSQL**, scheduled **cron automation**, and integration with the **Python + FastAPI AI Service**.
 
 ---
 
@@ -56,7 +56,7 @@ Create a `.env` file inside `backend/` (never commit `.env` to Git):
 
 ```env
 PORT=5000
-DATABASE_URL=postgresql://postgres:password@localhost:5432/sust_achieve
+DATABASE_URL=postgresql://postgres:password@localhost:5432/sustianwin
 JWT_SECRET=your_jwt_secret_here
 JWT_EXPIRES_IN=7d
 
