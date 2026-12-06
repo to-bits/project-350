@@ -1,4 +1,4 @@
-# SUST Achieve — System Architecture & Design
+# SUSTianWin — System Architecture & Design
 
 > **Discover Opportunities. Showcase Achievements.**  
 > **Course:** CSE 350 | **Project:** Competition and Achievement Management Platform
@@ -9,7 +9,7 @@
 
 | Attribute | Details |
 | :--- | :--- |
-| **Platform Name** | SUST Achieve |
+| **Platform Name** | SUSTianWin |
 | **Target Users** | SUST Students (all departments) & Platform Administrators |
 | **Frontend** | React, Tailwind CSS |
 | **Backend API** | Node.js, Express.js |
@@ -21,14 +21,14 @@
 
 ## Overall System Architecture
 
-SUST Achieve follows a **modular 3-tier client–server architecture** augmented by a dedicated **Python AI microservice** and **scheduled background automation**:
+SUSTianWin follows a **modular 3-tier client–server architecture** augmented by a dedicated **Python AI microservice** and **scheduled background automation**:
 
 1. **Clients & Presentation Layer (`React` + `Tailwind CSS`)** — Role-based SPA for Students and Administrators.
 2. **Application / API Layer (`Node.js` + `Express.js`)** — RESTful API, SUST email verification, JWT/RBAC, business logic, file uploads, and cron-based deadline reminders.
 3. **AI Microservice Layer (`Python` + `FastAPI`)** — Decoupled AI Competition Assistant for profile-based recommendations and plain-language eligibility explanations.
 4. **Data & External Services Layer** — PostgreSQL relational database, certificate file storage, and SMTP email delivery.
 
-![SUST Achieve System Architecture](design/system_architecture.jpg)
+![SUSTianWin System Architecture](design/system_architecture.jpg)
 
 ---
 

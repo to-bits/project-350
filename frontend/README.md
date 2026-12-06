@@ -1,6 +1,6 @@
-# SUST Achieve — Frontend
+# SUSTianWin — Frontend
 
-The web client for **SUST Achieve**, built with **React** and **Tailwind CSS**, providing responsive interfaces for both **SUST Students** and **Administrators**.
+The web client for **SUSTianWin**, built with **React** and **Tailwind CSS**, providing responsive interfaces for both **SUST Students** and **Administrators**.
 
 ---
 
