@@ -1,10 +1,10 @@
-# SUST Achieve — Database Design
+#  Database Design
 
-**Project:** SUST Achieve — Competition and Achievement Management Platform  
+**Project:** SUSTianWin — Competition and Achievement Management Platform  
 **Course:** CSE 350  
 **Database:** PostgreSQL  
 **Design version:** 1.0  
-**Source:** SUST Achieve Project Proposal (submitted 6 December 2026)
+**Source:** SUSTianWin Project Proposal.
 
 ---
 
@@ -32,7 +32,7 @@ The design uses a relational model with primary keys, foreign keys, uniqueness r
 
 The companion file `database_design.jpg` contains the visual ER diagram. The diagram shows the main entities and their relationships; the table definitions below are the implementation reference.
 
-![SUST Achieve database ER diagram](database_design.jpg)
+![SUSTianWin database ER diagram](design/database_design.png)
 
 ---
 
