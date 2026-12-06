@@ -5,7 +5,7 @@
 
 ---
 
-## 📋 Project Overview
+## Project Overview
 
 | Attribute | Details |
 | :--- | :--- |
@@ -19,7 +19,7 @@
 
 ---
 
-## 🏗️ Overall System Architecture
+## Overall System Architecture
 
 SUST Achieve follows a **modular 3-tier client–server architecture** augmented by a dedicated **Python AI microservice** and **scheduled background automation**:
 
@@ -32,66 +32,7 @@ SUST Achieve follows a **modular 3-tier client–server architecture** augmented
 
 ---
 
-## 🔄 Interactive Architecture Diagram
-
-```mermaid
-flowchart TB
-    subgraph Clients["1. Clients Layer"]
-        Student["SUST Student<br/>(Web Browser)"]
-        Admin["Administrator<br/>(Web Browser)"]
-    end
-
-    subgraph Frontend["2. Presentation Layer — React + Tailwind CSS SPA"]
-        UI_Explorer["Competition Explorer<br/>& Calendar"]
-        UI_HOF["Hall of Fame<br/>& Student Profiles"]
-        UI_Team["Team Finder"]
-        UI_AI["AI Assistant UI"]
-        UI_Admin["Admin Dashboard<br/>& Verification Queue"]
-    end
-
-    subgraph Backend["3. Application Layer — Node.js + Express.js API"]
-        Auth["Auth & SUST Email<br/>Verification (JWT / RBAC)"]
-        CompSvc["Competition &<br/>Suggestion Service"]
-        AchSvc["Achievement &<br/>Verification Service"]
-        TeamSvc["Team Finder<br/>Service"]
-        NotifSvc["Notification &<br/>Cron Scheduler"]
-        AIGateway["AI Gateway"]
-    end
-
-    subgraph AIService["4. AI Microservice — Python + FastAPI"]
-        RecEngine["Profile-Based<br/>Recommender"]
-        Explainer["Eligibility & Skill<br/>Explainer"]
-    end
-
-    subgraph DataLayer["5. Data & External Services"]
-        PG[("PostgreSQL<br/>Database")]
-        Files[("Certificate &<br/>File Storage")]
-        SMTP["SMTP Email<br/>Service"]
-    end
-
-    Student -->|HTTPS| Frontend
-    Admin -->|HTTPS| Frontend
-
-    Frontend -->|REST API / JSON + JWT| Auth
-    Auth --> CompSvc
-    Auth --> AchSvc
-    Auth --> TeamSvc
-    Auth --> AIGateway
-
-    CompSvc -->|SQL / ORM| PG
-    AchSvc -->|SQL / ORM| PG
-    AchSvc -->|Uploads| Files
-    TeamSvc -->|SQL / ORM| PG
-    NotifSvc -->|SQL / ORM| PG
-    NotifSvc -->|Verification & Reminders| SMTP
-
-    AIGateway -->|Internal HTTP / JSON| AIService
-    RecEngine -->|Read-only Context| PG
-```
-
----
-
-## 🧩 Layer-by-Layer Component Design
+## Layer-by-Layer Component Design
 
 ### 1. Presentation Layer (`React` + `Tailwind CSS`)
 
@@ -148,67 +89,28 @@ Isolating the AI Competition Assistant in FastAPI keeps the Node.js API responsi
 
 ---
 
-## 🔀 Core Workflow Sequences
+## Core Workflow Sequences
 
 ### 1. Achievement Submission & Verification
-
-```mermaid
-sequenceDiagram
-    actor S as SUST Student
-    participant UI as React SPA
-    participant API as Express.js API
-    participant Store as Certificate Storage
-    participant DB as PostgreSQL
-    actor A as Administrator
-
-    S->>UI: Submit achievement + certificate/link
-    UI->>API: POST /api/achievements (JWT + multipart)
-    API->>Store: Save certificate file
-    API->>DB: Insert achievement (status = 'pending')
-    API-->>UI: 201 Created (Pending Review)
-
-    A->>UI: Open Admin Verification Queue
-    UI->>API: PATCH /api/admin/achievements/:id (approve)
-    API->>DB: Update status = 'approved' + create notification
-    API-->>UI: 200 OK (Published to Hall of Fame)
-```
+1. **Student** submits an achievement with a certificate file or official result link via the React SPA (`POST /api/achievements` with JWT + multipart payload).
+2. **Express.js API** saves the uploaded file to **Certificate Storage** and inserts the record into **PostgreSQL** with `status = 'pending'`.
+3. **Administrator** reviews the pending item in the Admin Verification Queue (`PATCH /api/admin/achievements/:id`).
+4. **Express.js API** updates `status = 'approved'` (or `'rejected'`), creates an in-app notification for the student, and publishes approved achievements to the **Hall of Fame**.
 
 ### 2. AI Competition Assistant
-
-```mermaid
-sequenceDiagram
-    actor S as SUST Student
-    participant UI as React SPA
-    participant API as Express.js API
-    participant AI as FastAPI AI Service
-    participant DB as PostgreSQL
-
-    S->>UI: Ask for recommendations / rule explanation
-    UI->>API: POST /api/ai/assist (JWT)
-    API->>DB: Fetch student profile (dept, skills, interests)
-    API->>AI: POST /ai/recommend or /ai/explain
-    AI->>DB: Read active competitions
-    AI-->>API: Ranked suggestions + official-source disclaimer
-    API-->>UI: JSON response
-```
+1. **Student** requests competition recommendations or a plain-language rule explanation in the AI Assistant UI (`POST /api/ai/assist` with JWT).
+2. **Express.js API** authenticates the student and fetches their profile (`department`, `skills`, `interests`) from **PostgreSQL**.
+3. **Express.js API** forwards the context to the **FastAPI AI Service** (`POST /ai/recommend` or `/ai/explain`).
+4. **FastAPI AI Service** reads active competitions from **PostgreSQL** and returns ranked suggestions or a simplified explanation along with an official-source disclaimer.
 
 ### 3. Automated Deadline Reminders
-
-```mermaid
-sequenceDiagram
-    participant Cron as Node Cron Scheduler
-    participant DB as PostgreSQL
-    participant SMTP as SMTP Email Service
-
-    Cron->>DB: Query saved_competitions with upcoming deadlines
-    DB-->>Cron: Matching student + competition records
-    Cron->>DB: Insert in-app notification records
-    Cron->>SMTP: Send deadline reminder emails
-```
+1. **Node Cron Scheduler** runs on a fixed schedule and queries **PostgreSQL** for `saved_competitions` with approaching deadlines.
+2. For each matching student and competition, the scheduler inserts an in-app notification record into **PostgreSQL**.
+3. **SMTP Email Service** dispatches the deadline reminder email to the student.
 
 ---
 
-## 🔒 Security, Guardrails & Scope Boundaries
+## Security, Guardrails & Scope Boundaries
 
 - **SUST-Focused Access:** Registration is gated by SUST email verification; multi-university support is out of scope for v1.
 - **Role-Based Access Control (RBAC):** Strict middleware separation between Student endpoints and Admin moderation endpoints.
@@ -218,7 +120,7 @@ sequenceDiagram
 
 ---
 
-## 👥 Team Responsibility Matrix
+## Team Responsibility Matrix
 
 | Team Member | Primary Role | Architectural Ownership |
 | :--- | :--- | :--- |
